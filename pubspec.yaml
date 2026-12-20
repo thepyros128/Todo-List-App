@@ -1,7 +1,7 @@
 name: mes_listes
 description: "Mes listes - listes à cocher hors ligne (valise, courses, tâches)."
 publish_to: 'none'
-version: 1.0.0+1
+version: 1.0.1+2
 
 environment:
   sdk: ^3.5.0

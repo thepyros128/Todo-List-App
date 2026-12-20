@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../models.dart';
+import '../version.dart';
 import '../store.dart';
 import '../widgets/bidi.dart';
 import '../widgets/dialogs.dart';
@@ -57,7 +58,21 @@ class HomeScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: const Text('Mes listes')),
+      appBar: AppBar(
+        title: const Text('Mes listes'),
+        actions: [
+          IconButton(
+            tooltip: 'Version',
+            icon: const Icon(Icons.info_outline),
+            onPressed: () => showAboutDialog(
+              context: context,
+              applicationName: 'Mes listes',
+              applicationVersion: 'Version $appVersion',
+              applicationLegalese: 'Listes à cocher, hors ligne.',
+            ),
+          ),
+        ],
+      ),
       floatingActionButton: FloatingActionButton.extended(
         onPressed: () => _newList(context),
         icon: const Icon(Icons.add),

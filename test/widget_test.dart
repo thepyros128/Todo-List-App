@@ -1,3 +1,4 @@
+import 'dart:io';
 import 'dart:convert';
 
 import 'package:flutter/material.dart';
@@ -6,6 +7,7 @@ import 'package:mes_listes/main.dart';
 import 'package:mes_listes/models.dart';
 import 'package:mes_listes/store.dart';
 import 'package:mes_listes/widgets/bidi.dart';
+import 'package:mes_listes/version.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 /// Simule un redémarrage complet : on repart uniquement des données
@@ -54,6 +56,11 @@ void phoneSize(WidgetTester tester) {
 }
 
 void main() {
+  test('la version affichée correspond à pubspec.yaml', () {
+    final line = File('pubspec.yaml').readAsLinesSync().firstWhere((l) => l.startsWith('version:'));
+    expect(line.split(':')[1].trim().split('+').first, appVersion);
+  });
+
   group('Liste préinstallée', () {
     test('liste de départ dans l\'ordre, toute décochée', () async {
       final store = await freshInstall();
